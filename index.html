@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI e Didattica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+    <link
+      href="https://unpkg.com/lucide-static@latest/font/lucide.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-pink-200 via-yellow-100 to-orange-200 p-6">
+    <header class="flex flex-col items-center text-center mb-8">
+      <h1 class="text-4xl font-extrabold text-pink-700 drop-shadow-lg mb-4">
+        🌟 AI e Didattica
+      </h1>
+      <nav id="menu" class="flex flex-wrap gap-3 justify-center"></nav>
+    </header>
+
+    <main id="content" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-6">
+      <!-- Contenuto dinamico qui -->
+    </main>
+
+    <div class="flex justify-between mt-6 max-w-3xl mx-auto">
+      <button
+        id="prevBtn"
+        class="px-4 py-2 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-400 text-white shadow-md hover:scale-105 transition"
+      >
+        ◀ Precedente
+      </button>
+      <button
+        id="nextBtn"
+        class="px-4 py-2 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow-md hover:scale-105 transition"
+      >
+        Successivo ▶
+      </button>
+    </div>
+
+    <script>
+      const sections = [
+        {
+          title: "Benvenuti!",
+          content:
+            "Questa web app aiuta i docenti in formazione a conoscere gli elementi fondamentali dell'intelligenza artificiale e il suo possibile utilizzo in campo didattico e oltre.",
+          icon: "home",
+        },
+        {
+          title: "Funzionamento generale dell'AI",
+          content:
+            "L'intelligenza artificiale (IA) si basa su algoritmi che permettono alle macchine di apprendere dai dati, riconoscere schemi e prendere decisioni. I modelli di machine learning e deep learning sono alla base delle applicazioni più diffuse.",
+          icon: "book",
+        },
+        {
+          title: "Rischi derivanti dall'utilizzo",
+          content:
+            "Tra i rischi principali ci sono: bias nei dati, perdita di privacy, dipendenza tecnologica e possibile riduzione del pensiero critico negli studenti se non guidati adeguatamente.",
+          icon: "alert-triangle",
+        },
+        {
+          title: "Costi",
+          content:
+            "I costi possono variare: dall'accesso gratuito a strumenti base fino a licenze molto costose per piattaforme avanzate. Per le scuole spesso esistono versioni gratuite o scontate.",
+          icon: "dollar-sign",
+        },
+        {
+          title: "Applicazioni alla scuola primaria",
+          content:
+            "Esempi: tutor virtuali per il supporto individuale, giochi educativi adattivi, strumenti per l'apprendimento della lettura e della matematica.",
+          icon: "school",
+        },
+        {
+          title: "Applicazioni alla scuola secondaria",
+          content:
+            "Esempi: assistenti per la scrittura, simulazioni scientifiche, piattaforme di apprendimento personalizzato, analisi dei progressi degli studenti.",
+          icon: "graduation-cap",
+        },
+        {
+          title: "Applicazioni nella ricerca medica",
+          content:
+            "L'IA supporta la ricerca medica nell'analisi di grandi quantità di dati, nello sviluppo di nuovi farmaci, nella diagnosi assistita e nella medicina personalizzata.",
+          icon: "activity",
+        },
+      ];
+
+      let activeIndex = 0;
+      const menu = document.getElementById("menu");
+      const content = document.getElementById("content");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      function render() {
+        const section = sections[activeIndex];
+        content.innerHTML = `
+          <h2 class="text-2xl font-bold mb-4 text-pink-700 flex items-center">
+            <i class="lucide lucide-${section.icon} mr-2"></i>
+            ${section.title}
+          </h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            ${section.content}
+          </p>
+        `;
+      }
+
+      sections.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.className =
+          "px-4 py-2 rounded-3xl font-semibold shadow-md transition-all bg-gradient-to-r from-pink-600 to-orange-600 text-white opacity-80 hover:opacity-100";
+        btn.innerHTML = `<i class="lucide lucide-${s.icon} mr-2"></i>${s.title.split(" ")[0]}`;
+        btn.onclick = () => {
+          activeIndex = i;
+          render();
+        };
+        menu.appendChild(btn);
+      });
+
+      prevBtn.onclick = () => {
+        activeIndex = (activeIndex - 1 + sections.length) % sections.length;
+        render();
+      };
+      nextBtn.onclick = () => {
+        activeIndex = (activeIndex + 1) % sections.length;
+        render();
+      };
+
+      render();
+    </script>
+  </body>
+</html>
